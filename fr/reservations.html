@@ -463,6 +463,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                            inclusive, so a closed lunch takes 15:30 with it
      It FAILS OPEN on purpose: if the switch cannot be reached, booking
      behaves exactly as it did before it existed.                        */
+  var FESTIVE_DAYS = ["2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"];
+  var FESTIVE_URL = "https://www.bellacropolis.gr/festive/";
   var PAUSE = { untilDate: "", untilMin: 0, days: [], windows: [], fetched: 0 };
   var PAUSE_MSG = "";   /* survives the async rebuild that go(2) triggers */
 
@@ -491,7 +493,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       .catch(function () { return PAUSE; });
   }
 
-  function dayPaused(iso) { return PAUSE.days.indexOf(iso) > -1; }
+  function isFestiveDay(iso) { return FESTIVE_DAYS.indexOf(iso) > -1; }
+  function dayPaused(iso) { return isFestiveDay(iso) || PAUSE.days.indexOf(iso) > -1; }
   function windowPaused(iso, min) {
     for (var i = 0; i < PAUSE.windows.length; i++) {
       var w = PAUSE.windows[i];
@@ -641,10 +644,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         dateGrid.appendChild(b);
       })(addDays(NOW.dateStr, i), i);
     }
+    var hasFestive = false;
+    for (var fi = 0; fi < DAYS_AHEAD; fi++) {
+      if (isFestiveDay(addDays(NOW.dateStr, fi))) { hasFestive = true; break; }
+    }
     var dn = $("bkgDateNote");
     if (dn) {
-      dn.innerHTML = blockedDates ? TXT.pauseDates + pauseWaBtn("") : "";
-      dn.hidden = !blockedDates;
+      if (hasFestive) {
+        dn.innerHTML =
+          "<strong>Menus de fêtes (25–26 déc. &amp; 31 déc.–1er janv.).</strong> " +
+          "Les réservations habituelles sont fermées à ces dates. Merci de réserver nos menus de fêtes sur la page Festive." +
+          '<br><a class="btn btn--primary btn--small" href="' + FESTIVE_URL + '">Réserver les menus de fêtes →</a>';
+        dn.hidden = false;
+      } else {
+        dn.innerHTML = blockedDates ? TXT.pauseDates + pauseWaBtn("") : "";
+        dn.hidden = !blockedDates;
+      }
     }
   }
 
