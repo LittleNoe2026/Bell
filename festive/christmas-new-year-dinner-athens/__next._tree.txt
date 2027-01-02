@@ -4,4 +4,4 @@
 :HL["/festive/_next/static/media/de9751bfdfafdac8-s.p.0tlhhw_qyyfys.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"christmas-new-year-dinner-athens","h":96,"c":"$Q2"}]]
-0:{"b":"LKnMRLZWypZs8HJzSOzbz","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Fp1KuuDuG7R1cqqgfMd9K","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
